@@ -1,0 +1,381 @@
+
+@font-face {
+    font-family: 'BenZin';
+    src: url('fonts/benzin.woff2') format('woff2'),
+         url('fonts/benzin.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    margin: 0;                  /* убираем отступы браузера */
+    padding: 0;                 /* убираем внутренние отступы */
+    font-family: 'BenZin', sans-serif; /* читаемый шрифт по умолчанию */
+    font-size: 16px;            /* базовый размер текста */
+    line-height: 1.5;           /* удобочитаемость */
+    background-color: #f5f5f5;  /* светлый фон */
+    color: #222;                /* цвет текста */
+    min-height: 100vh;          /* растягиваем на всю высоту экрана */             
+    flex-direction: column;
+}
+
+first-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh; /* на всю высоту экрана */
+    background-size: cover;     /* картинка растягивается на весь блок */
+    background-position: center;/* центрируем */
+    color: white;               /* чтобы текст был виден */
+    text-align: center;
+
+    opacity: 0;                /* изначально прозрачный */
+    animation: fadeIn 2s ease-in forwards; /* анимация появления */
+}
+
+/* ключевые кадры */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.corner-logo {
+    position: absolute;
+    top: 30px;
+    left: 5%;
+    z-index: 20;
+}
+
+.corner-logo img {
+    width: 100px;    /* можно мен7ть размер */
+    height: auto;
+    filter: brightness(0) invert(1); /* белый цвет */
+    transition: transform 0.3s ease;
+}
+
+.corner-logo img:hover {
+    transform: scale(1.1);
+}
+
+.first-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.background {
+    position: absolute;
+    inset: 0;
+    background: url("images/mercedes.webp") center center no-repeat;
+    background-size: cover; /* Растянуть на весь экран */
+}
+
+
+/* хедер сверху по центру */
+first-screen header {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    border-bottom: 2px solid white; /* белая черта */
+    padding-bottom: 20px;  
+}
+
+/* навигация */
+first-screen nav ul {
+   list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+    margin-right: 20px; /* расстояние между пунктами меню */
+}
+
+nav ul li:last-child {
+    margin-left: 40px;  /* увеличенный отступ для логотипа */
+    margin-right: 0;    /* убираем отступ справа */
+}
+
+first-screen nav ul li a {
+  font-family: 'BenZin';
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+    font-size: 14px;   /* уменьшенный размер */
+    font-weight: 50;  /* тонкий стиль (light) */
+    transition: color 0.3s ease;
+}
+
+first-screen nav ul li a:hover {
+    color: #84defc;
+}
+
+
+nav ul li.logo img {
+    width: 100px;   /* размер логотипа */
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+   filter: brightness(0) invert(1); /* делает картинку белой */
+}
+
+nav ul li.logo img:hover {
+    transform: scale(1.1);
+}
+
+
+.car-info {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%) translateX(-10px);
+  width: 300px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  text-align: center;
+
+
+  /* для анимации */
+  opacity: 0;
+  transform: translateY(-40%) translateX(-10px); /* чуть выше и прозрачная */
+  animation: fadeInSlide 1s ease forwards;
+  animation-delay: 0.5s; /* задержка, чтобы смотрелось мягче */
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-40%) translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(-10px);
+  }
+}
+
+.car-title-wrapper {
+  position: absolute;
+  top: 70%;
+  left: 5%;
+  transform: translateY(-50%);
+}
+
+/* твой h1 со всеми настройками */
+.car-title {
+  font-size: 4vw;
+  font-weight: 900;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-family: 'Benzin', sans-serif;
+  margin: 0;
+
+  opacity: 0;                 
+  transform: translate(-20px, -50%); 
+  animation: fadeSlideIn 1.5s ease-out forwards; 
+}
+
+.car-title span {
+  font-size: 0.7em;
+  display: block;
+  margin-top: 10px;
+  letter-spacing: 2px;
+}
+
+/* ключевые кадры */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-40px, -50%); /* сильнее смещено влево */
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -50%); /* на место */
+  }
+}
+
+
+/* кнопка */
+.price-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 24px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 25px;
+  text-decoration: none;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.price-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+}
+
+
+.car-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateX(50px); /* сдвиг вправо при скрытии */
+  transition: all 0.6s ease;   /* плавный переход */
+  pointer-events: none;        /* чтобы не кликабельный скрытый слайд */
+}
+
+.car-slide.active {
+  opacity: 1;
+  transform: translateX(0);   /* возвращаем на место */
+  pointer-events: auto;
+  position: relative;
+}
+
+
+.car-slide .icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.car-slide h3 {
+  font-size: 1.2rem;
+  margin: 5px 0;
+  color: #111;
+}
+
+.car-slide p {
+  font-size: 0.9rem;
+  color: #333;
+  margin: 0;
+}
+
+/* стрелки */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.7);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  z-index: 10;
+
+   /* эффект появления */
+  opacity: 0;
+  animation: fadeInArrows 0.8s ease forwards;
+  animation-delay: 1.5s; /* стрелки выезжают позже плашки */
+}
+
+@keyframes fadeInArrows {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.arrow.left {
+  left: -60px; /* вынес за блок */
+}
+
+.arrow.right {
+  right: -60px; /* вынес за блок */
+}
+
+.arrow:hover {
+  background: rgba(255,255,255,1);
+  transform: translateY(-50%) scale(1.1);
+}
+
+
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.dot:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.2);
+}
+
+.dot.active {
+  background: #111111; /* активная точка тёмная */
+  transform: scale(1.3);
+}
+
+.arrow-track {
+  display: flex;
+  justify-content: center;
+  margin-top: 550px; /* опустили ниже */
+  gap: 1.5em;        /* расстояние между стрелочками */
+}
+
+.triangle {
+  width: 0;
+  height: 0;
+  border-top: 25px solid transparent;    
+  border-bottom: 25px solid transparent;
+  border-right: 25px solid white;   /* ← стрелка влево */
+          /* наклон вправо */
+  opacity: 0.3;
+  animation: pulse 2s infinite;
+}
+
+/* увеличиваем каждую стрелку от меньшей к большей */
+.triangle:nth-child(5) { 
+  transform: scale(0.6) ; 
+  animation-delay: 0s;
+}
+.triangle:nth-child(4) { 
+  transform: scale(0.8); 
+  animation-delay: 0.3s;
+}
+.triangle:nth-child(3) { 
+  transform: scale(1) ; 
+  animation-delay: 0.6s;
+}
+.triangle:nth-child(2) { 
+  transform: scale(1.2); 
+  animation-delay: 0.9s;
+}
+.triangle:nth-child(1) { 
+  transform: scale(1.4) ; 
+  animation-delay: 1.2s;
+}
+
+/* анимация подсветки */
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
