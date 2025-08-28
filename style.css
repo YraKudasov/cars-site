@@ -69,6 +69,7 @@ first-screen {
     inset: 0;
     background: url("images/mercedes.webp") center center no-repeat;
     background-size: cover; /* Растянуть на весь экран */
+     transition: background 1s ease-in-out; /* плавный переход */
 }
 
 
@@ -142,6 +143,7 @@ nav ul li.logo img:hover {
   background: rgba(255, 255, 255, 0.8);
   border-radius: 12px;
   text-align: center;
+  
 
 
   /* для анимации */
